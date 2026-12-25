@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wavelength Spaces | Architectural &amp; Design Studio</title>
+  <meta name="description" content="Wavelength Spaces — Architecture, Interiors, Products, Daydreams, 2D/3D Visualization &amp; Turnkey Execution based in Chennai." />
+
+  <!-- Google Fonts: Space Grotesk (Hero/Display), Inter (Sans), Playfair Display (Italic Serif), JetBrains Mono (Tabular Numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#5C3415',
+            inkDark: '#2C2C2A',
+            inkMuted: '#7A6E65',
+            pillBg: '#EFECE6',
+            studioBand: '#F2F1EE',
+            footerBg: '#F7F7F5',
+            hairline: '#E5E0D8',
+            surface: '#F3F0EA',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #2C2C2A;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Single-line responsive hero text matching Reference Image 2 */
+    .hero-statement {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(1.5rem, 4.1vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #3A3A38;
+    }
+    @media (min-width: 768px) {
+      .hero-statement {
+        white-space: nowrap;
+      }
+    }
+
+    /* Hero Slider constrained to exact page container margins (Image 2) */
+    .hero-slider-viewport {
+      position: relative;
+      width: 100%;
+      height: 46vh;
+      min-height: 280px;
+      max-height: 540px;
+      overflow: hidden;
+      background-color: #F3F0EA;
+    }
+    @media (min-width: 1024px) {
+      .hero-slider-viewport {
+        height: 58vh;
+        max-height: 600px;
+      }
+    }
+
+    .hero-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .hero-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-slide:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Panoramic horizontal project strips matching Reference Image 1 */
+    .panoramic-strip {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      overflow: hidden;
+      border-radius: 0px;
+      background-color: #EFECE6;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .panoramic-strip {
+        height: 190px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .panoramic-strip {
+        height: 205px;
+      }
+    }
+
+    .panoramic-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panoramic-strip:hover img {
+      transform: scale(1.025);
+    }
+
+    /* Centered 4-field white overlay matching "Dusk   Architecture   2023   Banjara Hills, Hyderabad" */
+    .strip-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 18, 12, 0.30);
+      transition: background-color 0.35s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .panoramic-strip:hover .strip-scrim {
+      background: rgba(24, 18, 12, 0.44);
+    }
+
+    .strip-meta-text {
+      color: #FFFFFF;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Rounded pill filter tabs */
+    .filter-pill {
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #5C3415;
+      background-color: transparent;
+      transition: background-color 0.25s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .filter-pill:hover {
+      background-color: rgba(239, 236, 230, 0.65);
+    }
+    .filter-pill.active {
+      background-color: #EFECE6;
+      color: #5C3415;
+      font-weight: 500;
+    }
+
+    /* Hero slide indicator dots */
+    .slider-dot {
+      width: 24px;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.45);
+      transition: background-color 0.3s ease, width 0.3s ease;
+      cursor: pointer;
+    }
+    .slider-dot.active {
+      width: 40px;
+      background-color: #FFFFFF;
+    }
+
+    /* Modal transitions */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(16px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-overlay.open .modal-panel {
+      transform: translateY(0);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-white text-inkDark selection:bg-ink selection:text-white">
+
+  <!-- ==================== VIEW 1: WORK HOMEPAGE ==================== -->
+  <div id="home-view" class="w-full">
+    <!-- Top Container with Generous Aligned Left/Right Margins (Image 2) -->
+    <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16">
+      <!-- 1. Minimal Top Header: ONLY Logo on Left (No Work, Studio, or Inquire) -->
+      <header class="pt-7 pb-6 md:pt-10 md:pb-8">
+        <a href="#top" aria-label="Wavelength Spaces Home" class="inline-flex items-center group focus:outline-none">
+          <svg class="w-9 h-9 md:w-10 md:h-10 text-inkDark transition-transform duration-500 group-hover:scale-105" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8 L88 30 L88 70 L50 92 L12 70 L12 30 Z" />
+            <path d="M50 8 L50 28" />
+            <path d="M12 30 L32 42 L50 32 L68 42 L88 30" />
+            <path d="M22 46 L36 74 L50 52 L64 74 L78 46" stroke-width="3.8" />
+            <path d="M50 92 L50 74" />
+            <path d="M32 66 L32 42" stroke-opacity="0.4" />
+            <path d="M68 66 L68 42" stroke-opacity="0.4" />
+          </svg>
+        </a>
+      </header>
+
+      <!-- 2. Single-Line Editorial Hero Statement -->
+      <section id="top" class="pt-1 pb-6 md:pt-2 md:pb-8 overflow-hidden">
+        <h1 class="hero-statement">
+          Your dream in our frequency is art.
+        </h1>
+      </section>
+
+      <!-- 3. Auto-Sliding Hero Banner (Aligned strictly to exact container margins) -->
+      <section id="hero-slider-viewport" aria-label="Featured architectural projects" class="hero-slider-viewport">
+        <div id="hero-slider-track" class="hero-slider-track">
+          <!-- Populated dynamically via JS -->
+        </div>
+        <div id="hero-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2" aria-label="Slide navigation"></div>
+      </section>
+
+      <!-- 4. Split Anchor Row: Work ↓ (Left) and Studio → (Right) -->
+      <div class="py-6 md:py-7 flex items-center justify-between border-b border-hairline">
+        <a href="#work" class="inline-flex items-center gap-2 text-xl sm:text-2xl font-normal tracking-[-0.02em] text-ink hover:opacity-70 transition-opacity">
+          <span>Work</span>
+          <span aria-hidden="true" class="font-light">&darr;</span>
+        </a>
+        <a href="#studio" id="go-studio-link" class="inline-flex items-center gap-2 text-xl sm:text-2xl font-normal tracking-[-0.02em] text-ink hover:opacity-70 transition-opacity">
+          <span>Studio</span>
+          <span aria-hidden="true" class="font-light">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5. Filterable Work Section -->
+    <section id="work" class="w-full pt-8 md:pt-10 scroll-mt-4">
+      <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pb-5 flex flex-wrap items-center justify-between gap-4">
+        <div id="filter-tabs" class="flex flex-wrap items-center gap-1 sm:gap-2" role="tablist" aria-label="Filter projects by discipline">
+          <button type="button" data-filter="All" class="filter-pill active">
+            <span>All</span>
+            <span class="font-mono text-[10px] opacity-60" data-count="All">15</span>
+          </button>
+          <button type="button" data-filter="Architecture" class="filter-pill">
+            <span>Architecture</span>
+            <span class="font-mono text-[10px] opacity-60" data-count="Architecture">8</span>
+          </button>
+          <button type="button" data-filter="Interior" class="filter-pill">
+            <span>Interior</span>
+            <span class="font-mono text-[10px] opacity-60" data-count="Interior">3</span>
+          </button>
+          <button type="button" data-filter="Products" class="filter-pill">
+            <span>Products</span>
+            <span class="font-mono text-[10px] opacity-60" data-count="Products">3</span>
+          </button>
+          <button type="button" data-filter="Daydreams" class="filter-pill">
+            <span>Daydreams</span>
+            <span class="font-mono text-[10px] opacity-60" data-count="Daydreams">3</span>
+          </button>
+        </div>
+
+        <button id="toggle-view-btn" type="button" class="text-[15px] font-normal text-ink hover:opacity-70 transition-opacity py-1 px-2">
+          <span id="toggle-view-label">See list</span>
+        </button>
+      </div>
+
+      <!-- Full-Width Panoramic Project Strips (Image 1) -->
+      <main class="w-full pb-16 md:pb-24">
+        <div id="projects-strips" class="w-full flex flex-col gap-3 sm:gap-4 px-0">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Compact Textual Project Index ("See list") -->
+        <div id="projects-list" class="hidden w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: DEDICATED STUDIO PAGE (#studio, Images 3, 4, 5) ==================== -->
+  <div id="studio-view" class="hidden w-full">
+    <!-- Top Section (Image 3) -->
+    <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16">
+      <header class="pt-7 pb-4 md:pt-10 md:pb-6">
+        <a href="#work" aria-label="Wavelength Spaces Home" class="inline-flex items-center group focus:outline-none">
+          <svg class="w-9 h-9 md:w-10 md:h-10 text-inkDark transition-transform duration-500 group-hover:scale-105" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 8 L88 30 L88 70 L50 92 L12 70 L12 30 Z" />
+            <path d="M50 8 L50 28" />
+            <path d="M12 30 L32 42 L50 32 L68 42 L88 30" />
+            <path d="M22 46 L36 74 L50 52 L64 74 L78 46" stroke-width="3.8" />
+            <path d="M50 92 L50 74" />
+            <path d="M32 66 L32 42" stroke-opacity="0.4" />
+            <path d="M68 66 L68 42" stroke-opacity="0.4" />
+          </svg>
+        </a>
+      </header>
+
+      <!-- Warm Espresso-Brown Back Arrow -->
+      <div class="pb-6 md:pb-8">
+        <a href="#work" aria-label="Back to Work" class="inline-flex items-center gap-2 text-2xl font-light text-ink hover:opacity-70 transition-opacity">
+          <span>&larr;</span>
+        </a>
+      </div>
+
+      <!-- Large Display Heading & Editorial Mission Statement -->
+      <div class="pb-12 md:pb-16 max-w-4xl">
+        <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.03em] text-[#3A3A38] mb-6 md:mb-8">
+          Studio
+        </h1>
+        <p class="font-sans text-2xl sm:text-3xl md:text-[2.15rem] font-light leading-[1.35] text-[#3A3A38] tracking-[-0.015em]">
+          By blending architectural precision with spatial emotion, we create
+          <span class="text-ink underline underline-offset-[6px] decoration-2">spaces</span>
+          that are both timeless and contemporary.
+        </p>
+      </div>
+    </div>
+
+    <!-- Full-Width Light Warm-Gray Contact Strip (Image 3) -->
+    <div class="w-full bg-studioBand border-y border-hairline/70">
+      <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-9 md:py-11 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <p class="text-sm text-[#4A4A48] mb-1.5">Email us at</p>
+          <a href="mailto:hello@wavelengthspaces.com" class="text-[15px] font-medium text-ink hover:underline underline-offset-4">
+            hello@wavelengthspaces.com
+          </a>
+        </div>
+        <div>
+          <p class="text-sm text-[#4A4A48] mb-1.5">We&rsquo;re located in</p>
+          <p class="text-[15px] font-medium text-ink">
+            Chennai, Tamil Nadu
+          </p>
+        </div>
+        <div>
+          <p class="text-sm text-[#4A4A48] mb-1.5">Find us on</p>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-[15px] font-medium text-ink hover:underline underline-offset-4">
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-Column Narrative + Highlights Section (Images 4 & 5) -->
+    <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-14 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
+        <!-- Left Column: Vertical Portrait / Studio Image + Italic Caption -->
+        <div class="md:col-span-5">
+          <div class="w-full bg-surface overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=85"
+              alt="Vigneshwara Karthick, Principal Architect & Founder of Wavelength Spaces"
+              class="w-full aspect-[4/5] object-cover object-top"
+              onerror="this.src='https://placehold.co/800x1000/EFECE6/5C3415?text=Wavelength+Spaces'"
+            />
+          </div>
+          <p class="mt-4 font-sans italic text-[15px] text-[#4A4A48]">
+            Vigneshwara Karthick, Principal Architect &amp; Founder
+          </p>
+        </div>
+
+        <!-- Right Column: Hello., Our style, and Hairline-Separated Highlights List -->
+        <div class="md:col-span-7 space-y-12 md:space-y-14">
+          <section class="space-y-4">
+            <h2 class="font-display text-2xl font-medium tracking-[-0.015em] text-[#2C2C2A]">
+              Hello.
+            </h2>
+            <p class="text-[16px] md:text-[17px] font-light leading-[1.72] text-[#4A4A48]">
+              We at Wavelength Spaces are an independent architectural, interior design, and turnkey execution practice backed by 8+ years of architectural education and hands-on experience. From refined residential homes and office interiors to turnkey construction and real estate developer consulting at scale, we approach every brief with fresh perspective, technical discipline, and a commitment to spaces that feel genuinely alive.
+            </p>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="font-display text-2xl font-medium tracking-[-0.015em] text-[#2C2C2A]">
+              Our style
+            </h2>
+            <p class="text-[16px] md:text-[17px] font-light leading-[1.72] text-[#4A4A48]">
+              Restraint and experimentation guide our process. We emphasize climatological responsiveness, sculpted daylight, honest natural materials, and seamless proportions. Using 2D architectural drafting alongside atmospheric 3D visualization in SketchUp, V-Ray, and Lumion, every project is tuned to its client&rsquo;s frequency before construction begins.
+            </p>
+          </section>
+
+          <!-- Press / Selected Highlights & Recognition List (Image 5) -->
+          <section id="studio-highlights" class="pt-4 divide-y divide-hairline border-t border-b border-hairline">
+            <!-- Populated dynamically via JS -->
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MINIMAL FOOTER (Image 1) ==================== -->
+  <footer class="w-full bg-footerBg border-t border-hairline/70">
+    <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[14px] text-[#4A4A48]">
+      <div class="flex items-center gap-7">
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#studio" class="hover:text-ink transition-colors">Studio</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Instagram</a>
+      </div>
+      <div>
+        &copy; 2026 Wavelength Spaces. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div id="case-study-modal" class="modal-overlay fixed inset-0 z-50 bg-inkDark/55 backdrop-blur-sm flex items-center justify-center p-0 md:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-panel bg-canvas w-full h-full md:h-auto md:max-h-[92vh] md:max-w-5xl overflow-y-auto shadow-2xl border border-hairline flex flex-col">
+      <div class="sticky top-0 z-10 bg-canvas/95 backdrop-blur-md px-5 md:px-10 py-4 border-b border-hairline flex items-center justify-between">
+        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.14em] text-inkMuted font-mono">
+          <span>Project Dossier</span>
+          <span>/</span>
+          <span id="modal-project-year" class="text-inkDark">2025</span>
+        </div>
+        <button id="close-case-study-btn" type="button" aria-label="Close case study" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-ink hover:opacity-70 transition-opacity p-1">
+          <span>Close</span>
+          <span class="font-mono text-base leading-none">&times;</span>
+        </button>
+      </div>
+
+      <div class="w-full bg-surface flex items-center justify-center overflow-hidden">
+        <img id="modal-project-image" src="" alt="" class="w-full max-h-[65vh] object-contain" onerror="this.src='https://placehold.co/1200x750/EFECE6/5C3415?text=Wavelength+Spaces'" />
+      </div>
+
+      <div class="px-5 md:px-10 py-8 md:py-10">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 pb-6 border-b border-hairline">
+          <h2 id="modal-project-title" class="font-display font-medium text-2xl md:text-3xl tracking-[-0.02em] text-inkDark"></h2>
+          <span id="modal-project-discipline" class="font-sans text-[11px] uppercase tracking-[0.12em] text-inkMuted"></span>
+          <span id="modal-project-location" class="font-serif italic text-base text-ink"></span>
+          <span id="modal-project-year-inline" class="font-mono text-xs text-inkDark ml-auto tabular-nums"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-7">
+          <div class="md:col-span-7 space-y-3">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted">Architectural Narrative</p>
+            <p id="modal-project-description" class="text-sm md:text-base font-light leading-relaxed text-inkDark/90"></p>
+          </div>
+          <div class="md:col-span-5 space-y-5 text-sm">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-inkMuted mb-1.5">Scope of Work</p>
+              <p id="modal-project-deliverables" class="text-inkDark/85 font-light leading-relaxed"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-hairline">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-inkMuted mb-1">Area</p>
+                <p id="modal-project-area" class="font-mono text-xs text-inkDark"></p>
+              </div>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-inkMuted mb-1">Status</p>
+                <p id="modal-project-status" class="font-mono text-xs text-inkDark"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * Exact 15 Unique Wavelength Spaces Projects
+     * Counts:
+     *   - All: 15 unique projects
+     *   - Architecture: 8 (6 primary Architecture + 1 Interior crossover + 1 Products crossover)
+     *   - Interior: 3
+     *   - Products: 3
+     *   - Daydreams: 3
+     */
+    const PROJECTS = [
+      // --- 6 Primary Architecture Projects ---
+      {
+        id: 'velmurugan-residence',
+        title: 'Mr. Velmurugan Residence',
+        categories: ['Architecture'],
+        location: 'Chennai',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
+        area: '4,200 sq. ft.',
+        status: 'Completed',
+        deliverables: '2D Architectural Drafting, Elevation Studies, SketchUp & V-Ray Renders, Working Drawings.',
+        description: 'A quiet, monolithic residence designed around natural cross-ventilation and sculpted shadow lines. Clean cantilevered planes frame private courtyard pockets, shielding the interiors from Chennai’s coastal sun while opening toward landscaped terraces.'
+      },
+      {
+        id: 'vanagaram-development',
+        title: 'Vanagaram Residential Development',
+        categories: ['Architecture'],
+        location: 'Chennai',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=85',
+        area: '18,500 sq. ft.',
+        status: 'Under Construction',
+        deliverables: 'Master Planning, Statutory Approval Drawings, 3D Architectural Walkthroughs & Site Coordination.',
+        description: 'A boutique residential enclave balancing commercial viability for the developer with refined spatial dignity for future homeowners. Generous setbacks and horizontal slabs anchor a calm streetscape.'
+      },
+      {
+        id: 'suncity-township',
+        title: 'Suncity Township & Clubhouse',
+        categories: ['Architecture'],
+        location: 'Bengaluru',
+        year: '2024',
+        image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85',
+        area: '14,000 sq. ft.',
+        status: 'Completed',
+        deliverables: 'Master Architectural Concept, Acoustic Timber Ceilings, Club Zoning & Turnkey Consulting.',
+        description: 'A serene community clubhouse uniting rammed-earth textures, warm timber ceilings, and shaded verandas for effortless indoor-outdoor gatherings across the township.'
+      },
+      {
+        id: 'ramapura-elevation',
+        title: 'Ramapura Elevation Study',
+        categories: ['Architecture'],
+        location: 'Chennai',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85',
+        area: '3,100 sq. ft.',
+        status: 'Concept Approved',
+        deliverables: '3D Massing (SketchUp), Lumion Daylight & Dusk Simulations, Material Palette Board.',
+        description: 'An exploration of depth, rhythm, and restrained materiality for a tight urban plot. Recessed balconies and vertical louver fins create a rhythmic facade wave that protects privacy while inviting soft northern light.'
+      },
+      {
+        id: 'g2-turnkey-renovation',
+        title: 'G+2 Turnkey Structural Renovation',
+        categories: ['Architecture'],
+        location: 'Chennai',
+        year: '2024',
+        image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=2000&q=85',
+        area: '5,600 sq. ft.',
+        status: 'Handed Over',
+        deliverables: 'Structural Assessment, G+2 Retrofit Drawings, BOQ Estimation, Vendor Coordination & Turnkey Execution.',
+        description: 'Reimagining an aging multi-generational structure into a cohesive, contemporary residence through strategic wall removals, a double-height stairwell atrium, and crisp plaster finishes.'
+      },
+      {
+        id: 'coastal-courtyard-villa',
+        title: 'Coastal Courtyard Villa',
+        categories: ['Architecture'],
+        location: 'Rameswaram',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85',
+        area: '6,400 sq. ft.',
+        status: 'In Progress',
+        deliverables: 'Concept Architecture, Wind & Daylight Analysis, V-Ray Visualization, Construction Drawings.',
+        description: 'Anchored low against the coastal horizon, this villa turns inward to a planted central courtyard and shallow reflection pool, channeling sea breezes through shaded lime-plastered corridors.'
+      },
+
+      // --- 3 Interior Projects (1 crossover into Architecture) ---
+      {
+        id: 'sapthegiri-office',
+        title: 'Sapthegiri Marketing Office & Landscape',
+        categories: ['Interior', 'Architecture'],
+        location: 'Chennai',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85',
+        area: '2,800 sq. ft.',
+        status: 'Completed',
+        deliverables: 'Spatial Zoning, Custom Millwork Details, Landscape Integration, Lighting Layout & On-Site Supervision.',
+        description: 'Designed for a modern real estate developer, the Sapthegiri marketing suite replaces conventional corporate clutter with warm travertine tones, muted oak partitions, and calm exterior greenery.'
+      },
+      {
+        id: 'anna-nagar-penthouse',
+        title: 'Anna Nagar Penthouse Interiors',
+        categories: ['Interior'],
+        location: 'Chennai',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85',
+        area: '3,900 sq. ft.',
+        status: 'Completed',
+        deliverables: 'Full Interior Architecture, Bespoke Joinery, Lighting Design & Styling.',
+        description: 'Warm smoked oak, brushed bronze accents, and tactile limewash walls turn an elevated city penthouse into an understated sanctuary tuned to golden-hour light.'
+      },
+      {
+        id: 'shenoy-nagar-kitchen',
+        title: 'Shenoy Nagar Minimalist Kitchen',
+        categories: ['Interior'],
+        location: 'Chennai',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=2000&q=85',
+        area: '1,850 sq. ft.',
+        status: 'Handed Over',
+        deliverables: 'Modular & Custom Kitchen Detailing, Living Room Furniture Plan, 3D Material Boards.',
+        description: 'Seamless matte cabinetry meets a monolithic honed granite island, uniting cooking, dining, and living in one calm, clutter-free volume.'
+      },
+
+      // --- 3 Products Projects (1 crossover into Architecture) ---
+      {
+        id: 'monolith-basalt-basin',
+        title: 'Monolith Basalt Basin Series',
+        categories: ['Products', 'Architecture'],
+        location: 'Chennai',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=2000&q=85',
+        area: 'Bespoke Edition',
+        status: 'Available to Order',
+        deliverables: 'Industrial Product Design, Solid Honed Basalt Prototyping, Finish Specification.',
+        description: 'Carved from single blocks of natural basalt, these architectural washbasins echo the mass-and-void language of Wavelength Spaces—quiet, heavy, and timeless.'
+      },
+      {
+        id: 'fluted-teak-pendant',
+        title: 'Fluted Teak & Brass Pendant',
+        categories: ['Products'],
+        location: 'Chennai',
+        year: '2024',
+        image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=2000&q=85',
+        area: 'Lighting Series',
+        status: 'Limited Run',
+        deliverables: 'Fixture Geometry, Diffuser Optics, Teak Turning & Aged Brass Fabrication.',
+        description: 'A linear suspended light crafted from fluted Burma teak and hand-patinated brass, engineered to cast warm grazing light across dining tables and studio desks.'
+      },
+      {
+        id: 'isometric-modular-shelving',
+        title: 'Isometric Modular Shelving',
+        categories: ['Products'],
+        location: 'Chennai',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=2000&q=85',
+        area: 'Modular System',
+        status: 'Prototype',
+        deliverables: 'Parametric CAD Detailing, Powder-Coated Steel Joinery, Solid Ash Shelves.',
+        description: 'Inspired directly by our isometric W-wave brand mark, this configurable shelving system interlocks without visible fasteners for architectural libraries and galleries.'
+      },
+
+      // --- 3 Daydreams Projects ---
+      {
+        id: 'floating-rammed-earth',
+        title: 'Floating Rammed-Earth Pavilion',
+        categories: ['Daydreams'],
+        location: 'Concept',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85',
+        area: '1,400 sq. ft.',
+        status: 'Conceptual Study',
+        deliverables: 'Daylight Modeling, SketchUp & Lumion Visualization, Atmospheric Light Study.',
+        description: 'An unbuilt meditation on how cantilevered earthen walls appear to hover effortlessly over a mirror-still sheet of rainwater.'
+      },
+      {
+        id: 'solar-frequency-amphitheatre',
+        title: 'Solar Frequency Amphitheatre',
+        categories: ['Daydreams'],
+        location: 'Concept',
+        year: '2025',
+        image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=85',
+        area: '8,200 sq. ft.',
+        status: 'Conceptual Study',
+        deliverables: 'Acoustic Geometry Exploration, Parametric Shading Study, 3D Dusk Renders.',
+        description: 'Concentric terracotta steps sculpted around the sun path, turning open-air sound and shadow into an evolving architectural instrument.'
+      },
+      {
+        id: 'inverted-courtyard-tower',
+        title: 'Inverted Courtyard Tower',
+        categories: ['Daydreams'],
+        location: 'Concept',
+        year: '2026',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85',
+        area: '42,000 sq. ft.',
+        status: 'Conceptual Study',
+        deliverables: 'Vertical Massing Study, Climate Void Simulation, Concept Visualization.',
+        description: 'A speculative urban tower that carves traditional Indian courtyard voids vertically through its core, bringing sky, rain, and breeze to every floor.'
+      }
+    ];
+
+    // Selected Highlights & Recognition for Studio page (Image 5)
+    const STUDIO_HIGHLIGHTS = [
+      { label: 'Residential', title: 'Mr. Velmurugan Residence — Minimalist Coastal Living', projectId: 'velmurugan-residence' },
+      { label: 'Feature', title: 'Sapthegiri Marketing Office & Landscape Suite', projectId: 'sapthegiri-office' },
+      { label: 'Turnkey', title: 'G+2 Turnkey Structural Renovation in Chennai', projectId: 'g2-turnkey-renovation' },
+      { label: 'Study', title: 'Ramapura Elevation & Daylight Rhythm Study', projectId: 'ramapura-elevation' },
+      { label: 'Spatial Concept', title: 'Floating Rammed-Earth Pavilion', projectId: 'floating-rammed-earth' }
+    ];
+
+    let currentFilter = 'All';
+    let currentView = 'strips'; // 'strips' | 'list'
+    let sliderIndex = 0;
+    let sliderTimer = null;
+
+    // DOM Elements
+    const homeView = document.getElementById('home-view');
+    const studioView = document.getElementById('studio-view');
+    const heroSliderViewport = document.getElementById('hero-slider-viewport');
+    const heroSliderTrack = document.getElementById('hero-slider-track');
+    const heroSliderDots = document.getElementById('hero-slider-dots');
+    const projectsStrips = document.getElementById('projects-strips');
+    const projectsList = document.getElementById('projects-list');
+    const studioHighlights = document.getElementById('studio-highlights');
+    const filterButtons = document.querySelectorAll('.filter-pill');
+    const toggleViewBtn = document.getElementById('toggle-view-btn');
+    const toggleViewLabel = document.getElementById('toggle-view-label');
+    const caseStudyModal = document.getElementById('case-study-modal');
+    const closeCaseStudyBtn = document.getElementById('close-case-study-btn');
+
+    // Hash-based routing for dedicated #studio page
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash === '#studio') {
+        homeView.classList.add('hidden');
+        studioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        studioView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (hash === '#work') {
+          setTimeout(() => {
+            document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
+    // Update filter counts
+    function updateFilterCounts() {
+      const categories = ['All', 'Architecture', 'Interior', 'Products', 'Daydreams'];
+      categories.forEach(cat => {
+        const countEl = document.querySelector(`[data-count="${cat}"]`);
+        if (!countEl) return;
+        const count = cat === 'All'
+          ? PROJECTS.length
+          : PROJECTS.filter(p => p.categories.includes(cat)).length;
+        countEl.textContent = count;
+      });
+    }
+
+    // Auto-Sliding Hero Banner (aligned inside container margins)
+    const FEATURED_SLIDES = PROJECTS.slice(0, 6);
+
+    function renderHeroSlider() {
+      heroSliderTrack.innerHTML = FEATURED_SLIDES.map(project => `
+        <div class="hero-slide" data-id="${project.id}" role="button" tabindex="0" aria-label="Featured: ${project.title}">
+          <img
+            src="${project.image}"
+            alt="${project.title}"
+            onerror="this.src='https://placehold.co/1600x900/EFECE6/5C3415?text=${encodeURIComponent(project.title)}'"
+          />
+        </div>
+      `).join('');
+
+      heroSliderDots.innerHTML = FEATURED_SLIDES.map((_, idx) => `
+        <button type="button" class="slider-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" aria-label="Go to slide ${idx + 1}"></button>
+      `).join('');
+
+      heroSliderDots.querySelectorAll('.slider-dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(Number(dot.getAttribute('data-slide')));
+        });
+      });
+
+      attachProjectHandlers(heroSliderTrack);
+      startSlider();
+    }
+
+    function goToSlide(index) {
+      sliderIndex = (index + FEATURED_SLIDES.length) % FEATURED_SLIDES.length;
+      heroSliderTrack.style.transform = `translate3d(-${sliderIndex * 100}%, 0, 0)`;
+      heroSliderDots.querySelectorAll('.slider-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === sliderIndex);
+      });
+    }
+
+    function startSlider() {
+      stopSlider();
+      sliderTimer = setInterval(() => {
+        goToSlide(sliderIndex + 1);
+      }, 4200);
+    }
+
+    function stopSlider() {
+      if (sliderTimer) {
+        clearInterval(sliderTimer);
+        sliderTimer = null;
+      }
+    }
+
+    heroSliderViewport.addEventListener('mouseenter', stopSlider);
+    heroSliderViewport.addEventListener('mouseleave', startSlider);
+
+    // Render Panoramic Strips with centered 4-field white overlay ("Dusk   Architecture   2023   Banjara Hills, Hyderabad")
+    function renderStrips(items) {
+      projectsStrips.innerHTML = items.map(project => `
+        <article
+          class="panoramic-strip"
+          data-id="${project.id}"
+          tabindex="0"
+          role="button"
+          aria-label="View case study: ${project.title}"
+        >
+          <img
+            src="${project.image}"
+            alt="${project.title}"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/1920x420/EFECE6/5C3415?text=${encodeURIComponent(project.title)}'"
+          />
+          <div class="strip-scrim">
+            <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 grid grid-cols-2 sm:grid-cols-4 items-center gap-x-4 gap-y-1 strip-meta-text">
+              <h2 class="font-display font-medium text-base sm:text-lg md:text-[1.15rem] tracking-[-0.01em] text-left truncate">
+                ${project.title}
+              </h2>
+              <span class="font-sans text-xs sm:text-sm md:text-[1.05rem] font-normal text-right sm:text-center">
+                ${project.categories[0]}
+              </span>
+              <span class="font-mono text-xs sm:text-sm md:text-[1rem] font-normal text-left sm:text-center tabular-nums">
+                ${project.year}
+              </span>
+              <span class="font-sans text-xs sm:text-sm md:text-[1.05rem] font-normal text-right truncate">
+                ${project.location}
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      attachProjectHandlers(projectsStrips);
+    }
+
+    // Render Compact Textual Project Index ("See list")
+    function renderList(items) {
+      projectsList.innerHTML = `
+        <div class="divide-y divide-hairline border-t border-b border-hairline">
+          ${items.map(project => `
+            <div
+              class="group cursor-pointer py-4 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6 hover:bg-surface/70 px-2 -mx-2 transition-colors"
+              data-id="${project.id}"
+              tabindex="0"
+              role="button"
+            >
+              <span class="font-display font-medium text-[15px] md:text-base tracking-[-0.015em] text-inkDark sm:w-[44%]">
+                ${project.title}
+              </span>
+              <span class="font-sans text-[11px] uppercase tracking-[0.12em] text-inkMuted sm:w-[24%]">
+                ${project.categories.join(' · ')}
+              </span>
+              <span class="font-serif italic text-[15px] text-ink sm:w-[18%]">
+                ${project.location}
+              </span>
+              <span class="font-mono text-[12px] text-inkDark sm:w-[14%] sm:text-right tabular-nums">
+                ${project.year}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      attachProjectHandlers(projectsList);
+    }
+
+    // Render Studio Highlights List (Image 5)
+    function renderStudioHighlights() {
+      studioHighlights.innerHTML = STUDIO_HIGHLIGHTS.map(item => `
+        <div class="py-6">
+          <p class="text-[12px] text-inkMuted mb-1.5">${item.label}</p>
+          <button
+            type="button"
+            data-id="${item.projectId}"
+            class="text-left font-display text-xl sm:text-2xl font-normal text-ink underline underline-offset-[5px] decoration-1 hover:opacity-75 transition-opacity leading-snug"
+          >
+            ${item.title}
+          </button>
+        </div>
+      `).join('');
+
+      attachProjectHandlers(studioHighlights);
+    }
+
+    function attachProjectHandlers(container) {
+      container.querySelectorAll('[data-id]').forEach(el => {
+        const open = () => {
+          const project = PROJECTS.find(p => p.id === el.getAttribute('data-id'));
+          if (project) openCaseStudy(project);
+        };
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function renderProjects() {
+      const filtered = currentFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(currentFilter));
+
+      renderStrips(filtered);
+      renderList(filtered);
+
+      if (currentView === 'strips') {
+        projectsStrips.classList.remove('hidden');
+        projectsList.classList.add('hidden');
+        toggleViewLabel.textContent = 'See list';
+      } else {
+        projectsStrips.classList.add('hidden');
+        projectsList.classList.remove('hidden');
+        toggleViewLabel.textContent = 'See images';
+      }
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderProjects();
+      });
+    });
+
+    toggleViewBtn.addEventListener('click', () => {
+      currentView = currentView === 'strips' ? 'list' : 'strips';
+      renderProjects();
+    });
+
+    function openCaseStudy(project) {
+      const imgEl = document.getElementById('modal-project-image');
+      imgEl.src = project.image;
+      imgEl.alt = project.title;
+      document.getElementById('modal-project-title').textContent = project.title;
+      document.getElementById('modal-project-discipline').textContent = project.categories.join(' · ');
+      document.getElementById('modal-project-location').textContent = project.location;
+      document.getElementById('modal-project-year').textContent = project.year;
+      document.getElementById('modal-project-year-inline').textContent = project.year;
+      document.getElementById('modal-project-description').textContent = project.description;
+      document.getElementById('modal-project-deliverables').textContent = project.deliverables;
+      document.getElementById('modal-project-area').textContent = project.area;
+      document.getElementById('modal-project-status').textContent = project.status;
+
+      caseStudyModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeCaseStudy() {
+      caseStudyModal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    closeCaseStudyBtn.addEventListener('click', closeCaseStudy);
+    caseStudyModal.addEventListener('click', (e) => {
+      if (e.target === caseStudyModal) closeCaseStudy();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCaseStudy();
+    });
+
+    // Initialize
+    updateFilterCounts();
+    renderHeroSlider();
+    renderProjects();
+    renderStudioHighlights();
+    handleRoute();
+  </script>
+</body>
+</html>
